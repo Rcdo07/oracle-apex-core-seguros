@@ -1,0 +1,157 @@
+{
+  "info": {
+    "_postman_id": "f43b794b-ff79-4d83-a811-55c3f8eaeadb",
+    "name": "Oracle APEX",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49714439",
+    "_collection_link": "https://go.postman.co/collection/49714439-f43b794b-ff79-4d83-a811-55c3f8eaeadb?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Consultar Poliza",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/ords/freepdb1/pruebas/seguros/poliza/POL-AUTO-2026-001",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "ords",
+            "freepdb1",
+            "pruebas",
+            "seguros",
+            "poliza",
+            "POL-AUTO-2026-001"
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "Registrar siniestro",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"numero_poliza\": \"POL-AUTO-2026-001\",\r\n  \"descripcion\": \"Colisión trasera reportada desde taller afiliado\",\r\n  \"monto_reclamado\": 1250.00\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/ords/freepdb1/pruebas/seguros/siniestro",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "ords",
+            "freepdb1",
+            "pruebas",
+            "seguros",
+            "siniestro"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SWAGGER",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/ords/freepdb1/pruebas/open-api-catalog/seguros/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "ords",
+            "freepdb1",
+            "pruebas",
+            "open-api-catalog",
+            "seguros",
+            ""
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "SWAGGER",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/ords/freepdb1/pruebas/open-api-catalog/seguros/",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "ords",
+                "freepdb1",
+                "pruebas",
+                "open-api-catalog",
+                "seguros",
+                ""
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/vnd.oai.openapi+json; version=3.0"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"openapi\": \"3.0.0\",\n  \"info\": {\n    \"title\": \"ORDS generated API for seguros.api\",\n    \"version\": \"1.0.0\",\n    \"description\": \"API REST del Core de Seguros\"\n  },\n  \"servers\": [\n    {\n      \"url\": \"http://localhost:8080/ords/freepdb1/pruebas/seguros\"\n    }\n  ],\n  \"paths\": {\n    \"/poliza/{numero}\": {\n      \"get\": {\n        \"description\": \"Retrieve records from seguros.api\",\n        \"responses\": {\n          \"200\": {\n            \"description\": \"The queried record.\",\n            \"content\": {\n              \"application/json\": {\n                \"schema\": {\n                  \"type\": \"object\",\n                  \"properties\": {\n                    \"items\": {\n                      \"type\": \"array\",\n                      \"items\": {\n                        \"type\": \"object\",\n                        \"properties\": {\n                          \"cedula_asegurado\": {\n                            \"$ref\": \"#/components/schemas/VARCHAR2\"\n                          },\n                          \"estado\": {\n                            \"$ref\": \"#/components/schemas/VARCHAR2\"\n                          },\n                          \"fecha_fin\": {\n                            \"$ref\": \"#/components/schemas/VARCHAR2\"\n                          },\n                          \"fecha_inicio\": {\n                            \"$ref\": \"#/components/schemas/VARCHAR2\"\n                          },\n                          \"nombre_asegurado\": {\n                            \"$ref\": \"#/components/schemas/VARCHAR2\"\n                          },\n                          \"numero_poliza\": {\n                            \"$ref\": \"#/components/schemas/VARCHAR2\"\n                          },\n                          \"prima_anual\": {\n                            \"$ref\": \"#/components/schemas/NUMBER\"\n                          },\n                          \"ramo\": {\n                            \"$ref\": \"#/components/schemas/VARCHAR2\"\n                          },\n                          \"suma_asegurada\": {\n                            \"$ref\": \"#/components/schemas/NUMBER\"\n                          }\n                        }\n                      }\n                    }\n                  }\n                }\n              }\n            }\n          }\n        },\n        \"parameters\": [\n          {\n            \"name\": \"numero\",\n            \"in\": \"path\",\n            \"required\": true,\n            \"schema\": {\n              \"type\": \"string\",\n              \"pattern\": \"^[^/]+$\"\n            },\n            \"description\": \"implicit\"\n          }\n        ]\n      }\n    },\n    \"/siniestro\": {\n      \"post\": {\n        \"description\": \"Create a new record on seguros.api\",\n        \"responses\": {\n          \"201\": {\n            \"description\": \"The successfully created record.\",\n            \"content\": {\n              \"application/json\": {\n                \"schema\": {\n                  \"type\": \"object\",\n                  \"properties\": {}\n                }\n              }\n            }\n          }\n        },\n        \"parameters\": [],\n        \"requestBody\": {\n          \"content\": {\n            \"application/json\": {\n              \"schema\": {\n                \"$ref\": \"#/components/schemas/seguros_ITEM\"\n              }\n            }\n          }\n        }\n      }\n    }\n  },\n  \"components\": {\n    \"schemas\": {\n      \"NUMBER\": {\n        \"type\": \"number\"\n      },\n      \"STRING\": {\n        \"type\": \"string\"\n      },\n      \"VARCHAR2\": {\n        \"type\": \"string\"\n      },\n      \"seguros_ITEM\": {\n        \"properties\": {\n          \"body_text\": {\n            \"type\": \"string\"\n          }\n        }\n      }\n    }\n  }\n}"
+        }
+      ]
+    }
+  ]
+}
